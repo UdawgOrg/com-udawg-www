@@ -59,11 +59,16 @@ Every command runs through `npm run` or a `.devenv` script.
 
 | Script                                     | What it does                                                                                               |
 | :----------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
-| `npm run next:dev`                         | Dev server with hot reload on `http://localhost:3000` (`-- --port 3001` to move it).                       |
-| `npm run next:build`                       | Static export into `out/`. Fails if `out/index.html` is missing. `npm run build` is the same step.         |
-| `npm run next:serve`                       | Serves `out/` on `http://localhost:3000` the way NGINX does. Run `next:build` first.                       |
-| `npm run check`                            | `tsc:typecheck`, `prettier:check`, `eslint:lint`, `layout:check`, `vitest:run`, then `next:build`.         |
+| `npm run nextjs:dev`                       | Dev server with hot reload on `http://localhost:3000` (`-- --port 3001` to move it).                       |
+| `npm run nextjs:build`                     | Static export into `out/`. Fails if `out/index.html` is missing.                                           |
+| `npm run nextjs:start`                     | Serves `out/` on `http://localhost:3000` the way NGINX does, prefetch files included.                      |
+| `npm run nextjs:typegen`                   | Writes the route, page and layout types into `.next/types` without a full build.                           |
+| `npm run nextjs:info`                      | Prints the system and Next.js versions a Next.js bug report asks for.                                      |
+| `npm run dev` / `build` / `start` / `lint` | The `create-next-app` names for `nextjs:dev`, `nextjs:build`, `nextjs:start`, `eslint:lint`.               |
+| `npm run check`                            | `tsc:typecheck`, `prettier:check`, `eslint:lint`, `layout:check`, `vitest:run`, then `nextjs:build`.       |
 | `npm run npm:deps:add -- <spec>`           | Adds or upgrades a dependency and its lockfile entry (`-- --save-dev <spec>` for tooling).                 |
+| `npm run npm:deps:outdated`                | Lists dependencies that are behind; `-- --strict` fails when any are.                                      |
+| `npm run npm:deps:update`                  | Moves dependencies to the newest version in their major.                                                   |
 | `npm run npm:deps:remove -- <name>`        | Removes a dependency and its lockfile entry.                                                               |
 | `npm run docker:assets:build`              | Builds the `assets` image as `<package name>:local` (`-- --analytics`, `-- --tag <ref>`).                  |
 | `npm run docker:assets:verify`             | Copies `/out` out of the image and checks `index.html`, `404.html`, `_next/`, `sitemap.xml`, `robots.txt`. |
