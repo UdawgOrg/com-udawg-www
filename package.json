@@ -118,6 +118,7 @@
     "gf:release:backmerge": "node .devenv/tools/git-flow/release/backmerge.mjs",
     "gh:repo:bootstrap": "node .devenv/tools/gh/repo/bootstrap.mjs",
     "gh:issue:create": "node .devenv/tools/gh/issue/create.mjs",
+    "gh:issue:close": "node .devenv/tools/gh/issue/close.mjs",
     "gh:issue:preview": "node .devenv/tools/gh/issue/preview.mjs",
     "gh:milestone:ensure": "node .devenv/tools/gh/milestone/ensure.mjs",
     "gh:pr:assign": "node .devenv/tools/gh/pr/assign.mjs",
