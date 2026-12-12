@@ -1,7 +1,7 @@
 {
-  "name": "com-udawg-tpl-nextjs",
-  "description": "UpDawg Next.js static-export template (output: export) that com-udawg-www, com-udawg-admin, and com-udawg-dapp are created from",
-  "version": "0.2.0",
+  "name": "com-udawg-www",
+  "description": "udawg.com: the UpDawg landing site, a static Next.js export with the live UDAWG v1 Proof-of-Reserve, Blackpaper, roadmap and How to Buy",
+  "version": "0.0.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -15,19 +15,18 @@
     "tron",
     "nextjs",
     "static-export",
-    "react",
     "proof-of-reserve",
-    "template"
+    "website"
   ],
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/UdawgOrg/com-udawg-tpl-nextjs.git"
+    "url": "git+https://github.com/UdawgOrg/com-udawg-www.git"
   },
-  "bugs": "https://github.com/UdawgOrg/com-udawg-tpl-nextjs/issues",
-  "homepage": "https://github.com/UdawgOrg/com-udawg-tpl-nextjs#readme",
+  "bugs": "https://github.com/UdawgOrg/com-udawg-www/issues",
+  "homepage": "https://udawg.com",
   "engines": {
     "node": ">=26.0.0 <27.0.0"
   },
@@ -103,6 +102,7 @@
     "next:dev": "node .devenv/deps/next/dev.mjs",
     "next:serve": "node .devenv/deps/next/serve.mjs",
     "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",
+    "npm:deps:remove": "node .devenv/tools/npm/deps/remove.mjs",
     "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
     "gh:pr:edit": "node .devenv/tools/gh/pr/edit.mjs",
     "gh:pr:checks": "node .devenv/tools/gh/pr/checks.mjs",
@@ -166,7 +166,6 @@
     }
   },
   "dependencies": {
-    "globe.gl": "^2.46.2",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

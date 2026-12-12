@@ -6,7 +6,7 @@
  * Checks that the assets image holds a complete static export.
  * The image is `FROM scratch` and cannot run, so this creates a
  * stopped container, copies /out into a temp folder, checks
- * index.html, 404.html, _next/ and analytics/index.html, lists the
+ * index.html, 404.html, _next/, sitemap.xml and robots.txt, lists the
  * top level, then removes the container and the temp folder.
  * Fails when a path is missing. `--keep` leaves the copy in place.
  *
