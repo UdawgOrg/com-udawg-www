@@ -10,6 +10,8 @@
  * ============================================================== */
 
 import { FOOTER_LINKS, SITE_TAGLINE } from "@/lib/content";
+import { IMAGES } from "@/lib/images";
+import { Art } from "./art";
 import { SmartLink } from "./smart-link";
 
 /**
@@ -21,6 +23,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div>
+        <Art image={IMAGES.logo} className="footer-logo" />
         <strong>UpDawg</strong>
         <p>{SITE_TAGLINE}</p>
       </div>

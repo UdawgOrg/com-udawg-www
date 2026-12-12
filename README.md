@@ -5,7 +5,7 @@
 
 # 🐶 UpDawg Website (`com-udawg-www`)
 
-This repo is `udawg.com`, the UpDawg landing site. I built it from [`com-udawg-tpl-nextjs`](https://github.com/UdawgOrg/com-udawg-tpl-nextjs), so it is a Next.js 16 static export (`output: "export"`, D12) with no server code and no API routes. It carries over the previous site's content and adds a live Proof-of-Reserve that anyone can check against the contract. The design lives in `com-udawg-infra` (`manuals/PLAN.md` WWW-01 to WWW-03).
+This repo is `udawg.com`, the UpDawg landing site. I built it from [`com-udawg-tpl-nextjs`](https://github.com/UdawgOrg/com-udawg-tpl-nextjs), so it is a Next.js 16 static export (`output: "export"`, D12) with no server code and no API routes. It carries over the previous site's content and art (from `UdawgDAO/udawg`, `public/images/`) and adds a live Proof-of-Reserve that anyone can check against the contract. The design lives in `com-udawg-infra` (`manuals/PLAN.md` WWW-01 to WWW-03).
 
 ## 📑 Table of Contents
 
@@ -43,7 +43,7 @@ Every amount stays `bigint` (D14). `src/lib/por.ts` divides with long division, 
 - UDAWG per 1 TRX = totalSupply ÷ reserve.
 - The fee tier comes from the reserve (§1.4); the widget shows the contract's own `buyFees()` and `sellFees()`.
 
-The `udawg.com` CSP in `com-udawg-infra/nginx/conf.d/sites.conf` must allow `https://api.trongrid.io` in `connect-src`. `NEXT_PUBLIC_TRONGRID_URL` points the reader at another full node. When `com-udawg-api` serves the reserve, the widget moves to it and TronGrid stays the fallback.
+The `udawg.com` CSP in `com-udawg-infra/nginx/conf.d/sites.conf` must allow `https://api.trongrid.io` in `connect-src`. `NEXT_PUBLIC_TRONGRID_URL` points the reader at another full node. Reading in the browser is the permanent approach for these public numbers: our servers carry none of that traffic, and anyone can check the figures without trusting us. TronGrid limits each visitor's IP, not ours. `com-udawg-api` serves only what needs history or indexing, such as reserve charts over time.
 
 ## 🪙 3. UDAWG v1 and the v2 Slot
 

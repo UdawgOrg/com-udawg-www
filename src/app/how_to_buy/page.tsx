@@ -11,8 +11,10 @@
  * ============================================================== */
 
 import type { Metadata } from "next";
+import { Art } from "@/components/art";
 import { SmartLink } from "@/components/smart-link";
 import { WALLET } from "@/lib/content";
+import { IMAGES } from "@/lib/images";
 import { DAPP_URL, UDAWG_V1 } from "@/lib/token";
 
 export const metadata: Metadata = {
@@ -42,14 +44,18 @@ export default function HowToBuyPage() {
           </p>
         </li>
         <li>
-          <h2>Get TRX</h2>
+          <h2>
+            <Art image={IMAGES.trxIcon} className="step-icon" /> Get TRX
+          </h2>
           <p>
             Get TRX from <SmartLink href={UDAWG_V1.sunSwap}>SunSwap</SmartLink> or from an exchange
             such as Binance, then send it to your TronLink address.
           </p>
         </li>
         <li>
-          <h2>Paw some UpDawg</h2>
+          <h2>
+            <Art image={IMAGES.logo} className="step-icon" /> Paw some UpDawg
+          </h2>
           <p>
             Connect your wallet on the <SmartLink href={DAPP_URL}>UpDawg dApp</SmartLink> to buy,
             sell, claim, donate or burn UDAWG. Every action is a transaction you sign in your own
