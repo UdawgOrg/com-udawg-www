@@ -28,7 +28,9 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "UpDawg: A Decentralized Proof-of-Reserve Token",
     description: SITE_TAGLINE,
+    images: [{ url: "/images/logo1.png", width: 500, height: 500, alt: "UpDawg" }],
   },
+  icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
   twitter: { card: "summary", site: "@udawgorg" },
   alternates: { canonical: "/" },
 };

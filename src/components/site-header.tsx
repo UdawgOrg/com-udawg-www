@@ -11,6 +11,8 @@
 
 import Link from "next/link";
 import { COMMUNITY, NAV_LINKS } from "@/lib/content";
+import { IMAGES } from "@/lib/images";
+import { Art } from "./art";
 import { SmartLink } from "./smart-link";
 
 /**
@@ -22,7 +24,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link href="/" className="brand" aria-label="UpDawg home">
-        🐶 <span>UpDawg</span>
+        <Art image={{ ...IMAGES.logo, alt: "" }} className="brand-logo" preload />{" "}
+        <span>UpDawg</span>
       </Link>
       <nav aria-label="Main">
         <ul>

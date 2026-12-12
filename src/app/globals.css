@@ -314,3 +314,72 @@ td {
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
+
+/* Art from the previous site */
+.art {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.card .art {
+  max-height: 220px;
+  width: auto;
+  margin: 0 auto 0.75rem;
+}
+.hero-logo {
+  width: 180px;
+  margin: 0 auto 1rem;
+}
+.brand-logo,
+.footer-logo {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+}
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+}
+.step-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  vertical-align: -5px;
+  margin-right: 0.35rem;
+}
+.portrait {
+  width: 120px;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+}
+.card .logo-mark {
+  max-height: 48px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+.flows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.flows figure {
+  margin: 0;
+  text-align: center;
+}
+.only-dark {
+  display: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  .only-light {
+    display: none !important;
+  }
+  .only-dark {
+    display: block !important;
+  }
+}

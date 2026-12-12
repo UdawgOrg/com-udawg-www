@@ -12,8 +12,10 @@
  * ============================================================== */
 
 import type { Metadata } from "next";
+import { Art } from "@/components/art";
 import { SmartLink } from "@/components/smart-link";
 import { COMMUNITY } from "@/lib/content";
+import { IMAGES } from "@/lib/images";
 import { FEE_TIERS, formatFee, formatTrxBound } from "@/lib/por";
 import { DAPP_URL, UDAWG_V1 } from "@/lib/token";
 
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
 export default function BlackpaperPage() {
   return (
     <main className="page prose">
+      <Art image={IMAGES.logoHero} className="hero-logo" preload />
       <h1>Blackpaper</h1>
       <blockquote>
         “We shouldn’t delay forever until every possible feature is done. There’s always going to be
@@ -63,23 +66,36 @@ export default function BlackpaperPage() {
       </ul>
 
       <h2>Key features</h2>
-      <dl>
-        <dt>Proof-of-Reserve</dt>
-        <dd>
-          Every UDAWG is backed by TRX in reserve, aligning total supply with reserves for stability
-          and trust.
-        </dd>
-        <dt>dawgDEX</dt>
-        <dd>
-          A built-in DEX for UDAWG⇄TRX swaps. Fees fund development, burn supply and reward holders.
-        </dd>
-        <dt>Mint &amp; burn</dt>
-        <dd>Buying mints, selling burns: a flexi-supply model that responds to market activity.</dd>
-        <dt>HODLPool rewards</dt>
-        <dd>
-          A share of fees accrues to holders, rewarding long-term participation without staking.
-        </dd>
-      </dl>
+      <div className="cards">
+        <article className="card">
+          <Art image={IMAGES.trx} />
+          <h3>Proof-of-Reserve</h3>
+          <p>
+            Every UDAWG is backed by TRX in reserve, aligning total supply with reserves for
+            stability and trust.
+          </p>
+        </article>
+        <article className="card">
+          <Art image={IMAGES.logo} />
+          <h3>dawgDEX</h3>
+          <p>
+            A built-in DEX for UDAWG⇄TRX swaps. Fees fund development, burn supply and reward
+            holders.
+          </p>
+        </article>
+        <article className="card">
+          <Art image={IMAGES.mintBurn} />
+          <h3>Mint &amp; burn</h3>
+          <p>Buying mints, selling burns: a flexi-supply model that responds to market activity.</p>
+        </article>
+        <article className="card">
+          <Art image={IMAGES.hodlPool} />
+          <h3>HODLPool rewards</h3>
+          <p>
+            A share of fees accrues to holders, rewarding long-term participation without staking.
+          </p>
+        </article>
+      </div>
 
       <h2>Proof-of-Reserve mechanism</h2>
       <p>
@@ -126,6 +142,16 @@ export default function BlackpaperPage() {
           ))}
         </tbody>
       </table>
+      <div className="flows">
+        <figure>
+          <Art image={IMAGES.buyFlow} />
+          <figcaption>Buying UDAWG</figcaption>
+        </figure>
+        <figure>
+          <Art image={IMAGES.sellFlow} />
+          <figcaption>Selling UDAWG</figcaption>
+        </figure>
+      </div>
 
       <h2>Exchange tax distribution</h2>
       <ul>
