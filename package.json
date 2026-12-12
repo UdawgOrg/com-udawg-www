@@ -1,7 +1,7 @@
 {
   "name": "com-udawg-www",
   "description": "udawg.com: the UpDawg landing site, a static Next.js export with the live UDAWG v1 Proof-of-Reserve, Blackpaper, roadmap and How to Buy",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
