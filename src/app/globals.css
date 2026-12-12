@@ -1,0 +1,385 @@
+/* ==============================================================
+ * 🎨 Global styles
+ * ---------------------------------------------------------------
+ * One small stylesheet for udawg.com: system fonts (the CSP allows
+ * only self-hosted fonts), light and dark themes from the visitor's
+ * system setting, and readable widths for long text.
+ *
+ * ---------------------------------------------------------------
+ * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
+ * Author: Astitv Singh <https://github.com/astitvsingh>
+ * SPDX-License-Identifier: Apache-2.0
+ * ============================================================== */
+
+:root {
+  --bg: #ededed;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --accent: #c0392b;
+  --accent-text: #ffffff;
+  --border: #d5d5d5;
+  --radius: 14px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214;
+    --surface: #1c1c20;
+    --text: #f2f2f2;
+    --muted: #a5a5ad;
+    --accent: #ff6b5b;
+    --accent-text: #121214;
+    --border: #2e2e34;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Lato,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+main.narrow,
+main.prose {
+  max-width: 760px;
+}
+
+section {
+  margin: 2.5rem 0;
+}
+
+.site-header,
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header ul,
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header a,
+.site-footer a {
+  text-decoration: none;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.social {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  margin: 0;
+}
+
+.lead {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.25rem 0 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+.por,
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card.reserved {
+  border-style: dashed;
+}
+
+.stats {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 1rem 0;
+}
+
+.stats dt,
+.facts dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.facts dd {
+  margin: 0 0 0.75rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.steps {
+  padding-left: 1.25rem;
+}
+
+.steps li {
+  margin-bottom: 0.75rem;
+}
+
+.steps h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.team {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.team li {
+  display: flex;
+  flex-direction: column;
+}
+
+.team .links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.roadmap {
+  list-style: none;
+  padding: 0;
+  border-left: 3px solid var(--border);
+}
+
+.roadmap li {
+  padding: 0 0 1rem 1.25rem;
+}
+
+.roadmap h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.roadmap p {
+  margin: 0.25rem 0 0;
+}
+
+.roadmap li.next {
+  opacity: 0.85;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+.formula {
+  font-weight: 700;
+  text-align: center;
+  padding: 0.75rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+/* Art from the previous site */
+.art {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.card .art {
+  max-height: 220px;
+  width: auto;
+  margin: 0 auto 0.75rem;
+}
+.hero-logo {
+  width: 180px;
+  margin: 0 auto 1rem;
+}
+.brand-logo,
+.footer-logo {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+}
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+}
+.step-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  vertical-align: -5px;
+  margin-right: 0.35rem;
+}
+.portrait {
+  width: 120px;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+}
+.card .logo-mark {
+  max-height: 48px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+.flows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.flows figure {
+  margin: 0;
+  text-align: center;
+}
+.only-dark {
+  display: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  .only-light {
+    display: none !important;
+  }
+  .only-dark {
+    display: block !important;
+  }
+}

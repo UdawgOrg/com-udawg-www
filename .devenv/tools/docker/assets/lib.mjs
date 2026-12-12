@@ -22,8 +22,8 @@
 
 import { readPackageIdentity } from "../../../lib/tool-lib.mjs";
 
-/** Paths under /out that every static export must hold. */
-export const REQUIRED_OUT_PATHS = ["index.html", "404.html", "_next", "analytics/index.html"];
+/** Paths under /out that the www static export must hold (www has no admin globe page). */
+export const REQUIRED_OUT_PATHS = ["index.html", "404.html", "_next", "sitemap.xml", "robots.txt"];
 
 /**
  * Resolves the image tag from `--tag <name>` or the package name.

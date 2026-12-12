@@ -62,15 +62,12 @@ Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
 SPDX-License-Identifier: Apache-2.0
 ```
 
-## 🎯 This Repository: `com-udawg-tpl-nextjs`
+## 🎯 This Repository: `com-udawg-www`
 
-- This template creates `www`, `admin`, and `dapp`. Each is a static export (`output: "export"`) with no server code and no API routes.
-- The session is the `.udawg.com` `HttpOnly` cookie from `com-udawg-auth`. The app never reads or stores a token in `localStorage`.
-- Wallet actions are unsigned transactions from `@udawgorg/contracts`, signed in TronLink. Amounts arrive as decimal strings and are formatted from `bigint`.
-- The analytics script is cookieless and loads only on `www` and `dapp`.
-- `npm run next:dev` runs the dev server, `npm run next:build` writes `out/`, and `npm run next:serve` previews `out/` the way NGINX serves it. `npm run check` ends with `next:build`.
-- Every call to `api.udawg.com` or `auth.udawg.com` goes through `apiFetch` in `src/lib/api.ts`, which always sends `credentials: "include"`. Amounts go through `src/lib/amount.ts` (`parseBaseUnits`, `formatSun`, `formatUdawgBase`).
-- `src/app/analytics/` is the admin globe page. `www` and `dapp` delete it after they are created from this template.
-- A new app repo starts with `npm run gh:repo:bootstrap -- <name>`, then `npm run setup` and `npm run git:develop:publish` in the clone. `npm run docker:assets:build` and `npm run docker:assets:verify` build and check the assets image before a release.
-- A `v*` tag runs `release.yml` in this repo: `npm run check`, then `docker:assets:build`, `docker:assets:verify`, and `docker:assets:push` to `ghcr.io/udawgorg/<repo>:<tag>` and `:latest`, then the GitHub Release. It moves to the `com-udawg-infra` reusable release (`kind: assets`) when INFRA-05 ships it.
-- A release ends with `npm run git:tag:version -- --push`, `npm run gh:run:watch -- release.yml v<x.y.z>`, then `npm run gf:release:backmerge`, which merges `main` back into `develop` with a merge commit. PR checks, edits, and comments go through `gh:pr:checks`, `gh:pr:edit`, and `gh:comment:create`, never a raw `gh` command.
+- This is `udawg.com`, a static export (`output: "export"`) from `com-udawg-tpl-nextjs`, with no server code and no API routes. It needs no session.
+- The live Proof-of-Reserve reads UDAWG v1 view methods in the browser through `src/lib/tron-read.ts` and does all maths in `src/lib/por.ts` as `bigint`. Prices are shown per 10¹² UDAWG.
+- UDAWG v2 is pending (D17). The home page keeps a slot that names no address until launch.
+- Content (nav, links, roadmap, team, sitemap paths) lives in `src/lib/content.ts`. Old paths (`/blackpaper/`, `/roadmap/`, `/how_to_buy/`) keep their names, and `/dapp/`, `/dex/`, `/chat/` forward to `dapp.udawg.com`.
+- The analytics script loads only with `NEXT_PUBLIC_ANALYTICS=1`; `release.yml` builds the image with `docker:assets:build -- --analytics`.
+- `npm run nextjs:dev` runs the dev server, `npm run nextjs:build` writes `out/`, and `npm run nextjs:start` previews `out/` the way NGINX serves it. `npm run check` ends with `nextjs:build`. The `create-next-app` names `dev`, `build`, `start` and `lint` call those scripts.
+- A release ends with `npm run git:tag:version -- --push`, `npm run gh:run:watch -- release.yml v<x.y.z>`, then `npm run gf:release:backmerge`.

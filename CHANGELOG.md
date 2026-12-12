@@ -1,15 +1,11 @@
 # Changelog
 
-## 0.2.0
-
-### Minor Changes
-
-- 771bd00: I add gf:release:backmerge (PR main into develop, merge commit), gh:run:watch for tag and branch runs, and the gh:pr:checks, gh:pr:edit and gh:comment:create scripts, and the issue forms now add new issues to the Master Roadmap board.
-
 ## 0.1.0
 
 ### Minor Changes
 
-- 4ec3839: I add gh:repo:bootstrap, git:develop:publish, docker:assets:build, and docker:assets:verify, and gf:*:publish now takes the PR title and assignees from the linked issue when the body has no # title.
-- 4ec7d6b: I make the v* release self-contained (check, build, verify and push the assets image to ghcr.io, then the GitHub Release), add docker:assets:push, and rewrite the README with diagrams for every part of the template.
-- 2bad9c8: I turn the blueprint into the Next.js static-export template for www, admin, and dapp: output: export, the TEMPLATES §7 layout and analytics files, the assets-only Dockerfile, apiFetch with credentials: include for the .udawg.com cookie, bigint amount formatting for sun and UDAWG base units, and next:build, next:dev, next:serve, and npm:deps:add scripts.
+- 4b1c86d: I adopt the template 0.3.0 scripts: nextjs:dev, nextjs:build, nextjs:start, nextjs:typegen and nextjs:info, the create-next-app names dev, build, start and lint, the npm:deps:outdated and npm:deps:update scripts and a 404 page. nextjs:start serves the prefetch files, and dependencies are refreshed.
+- 8315341: I bring the original udawg.com art from UdawgDAO/udawg: the logo in the header, footer and favicon, the hero, feature, roadmap, team and market images on the home page, the Blackpaper feature art and buy and sell flows, and the How to Buy icons.
+- 1549979: I build udawg.com v1 from the Next.js template: the home page with the live UDAWG v1 Proof-of-Reserve (bigint price per 10¹² UDAWG, read from the contract), the UDAWG v1 facts and a reserved v2 slot, the Blackpaper, roadmap, How to Buy and team, forwards for the old dApp links, a sitemap and robots.txt, and the analytics script behind NEXT_PUBLIC_ANALYTICS=1. The admin globe page and globe.gl are removed, and npm:deps:remove is added.
+
+Changesets writes the entries for each release here.

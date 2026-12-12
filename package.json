@@ -1,7 +1,7 @@
 {
-  "name": "com-udawg-tpl-nextjs",
-  "description": "UpDawg Next.js static-export template (output: export) that com-udawg-www, com-udawg-admin, and com-udawg-dapp are created from",
-  "version": "0.2.0",
+  "name": "com-udawg-www",
+  "description": "udawg.com: the UpDawg landing site, a static Next.js export with the live UDAWG v1 Proof-of-Reserve, Blackpaper, roadmap and How to Buy",
+  "version": "0.1.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -15,19 +15,18 @@
     "tron",
     "nextjs",
     "static-export",
-    "react",
     "proof-of-reserve",
-    "template"
+    "website"
   ],
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/UdawgOrg/com-udawg-tpl-nextjs.git"
+    "url": "git+https://github.com/UdawgOrg/com-udawg-www.git"
   },
-  "bugs": "https://github.com/UdawgOrg/com-udawg-tpl-nextjs/issues",
-  "homepage": "https://github.com/UdawgOrg/com-udawg-tpl-nextjs#readme",
+  "bugs": "https://github.com/UdawgOrg/com-udawg-www/issues",
+  "homepage": "https://udawg.com",
   "engines": {
     "node": ">=26.0.0 <27.0.0"
   },
@@ -38,7 +37,10 @@
     "tsc:typecheck": "node .devenv/deps/tsc/typecheck.mjs",
     "tsc:emit": "node .devenv/deps/tsc/emit.mjs",
     "tsc:build": "node .devenv/deps/tsc/build.mjs",
-    "build": "npm run next:build",
+    "dev": "npm run nextjs:dev --",
+    "build": "npm run nextjs:build --",
+    "start": "npm run nextjs:start --",
+    "lint": "npm run eslint:lint --",
     "format": "npm run format:check && npm run format:fix",
     "format:fix": "npm run prettier:write && npm run eslint:fix",
     "format:write": "npm run prettier:write && npm run eslint:fix && npm run layout:check",
@@ -99,10 +101,15 @@
     "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs",
     "clean:out": "node .devenv/utils/clean.mjs --path out --recursive",
     "clean:next": "node .devenv/utils/clean.mjs --path .next --recursive",
-    "next:build": "node .devenv/deps/next/build.mjs",
-    "next:dev": "node .devenv/deps/next/dev.mjs",
-    "next:serve": "node .devenv/deps/next/serve.mjs",
+    "nextjs:build": "node .devenv/deps/nextjs/build.mjs",
+    "nextjs:dev": "node .devenv/deps/nextjs/dev.mjs",
+    "nextjs:start": "node .devenv/deps/nextjs/start.mjs",
+    "nextjs:typegen": "node .devenv/deps/nextjs/typegen.mjs",
+    "nextjs:info": "node .devenv/deps/nextjs/info.mjs",
     "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",
+    "npm:deps:outdated": "node .devenv/tools/npm/deps/outdated.mjs",
+    "npm:deps:update": "node .devenv/tools/npm/deps/update.mjs",
+    "npm:deps:remove": "node .devenv/tools/npm/deps/remove.mjs",
     "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
     "gh:pr:edit": "node .devenv/tools/gh/pr/edit.mjs",
     "gh:pr:checks": "node .devenv/tools/gh/pr/checks.mjs",
@@ -129,25 +136,25 @@
     "docker:assets:push": "node .devenv/tools/docker/assets/push.mjs"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
+    "@changesets/cli": "^3.2.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@next/eslint-plugin-next": "^16.5.1",
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitest/coverage-v8": "^5.0.3",
-    "eslint": "^10.12.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.6",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-hooks": "^7.1.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.1",
-    "prettier": "^3.9.10",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.71.1",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.0.3"
   },
   "overrides": {
@@ -166,7 +173,6 @@
     }
   },
   "dependencies": {
-    "globe.gl": "^2.46.2",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

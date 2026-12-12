@@ -8,17 +8,18 @@
 
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
-title: "com-udawg-tpl-nextjs"
+title: "com-udawg-www"
 type: software
 authors:
   - family-names: Singh
     given-names: Astitv
     alias: astitvsingh
 license: Apache-2.0
-repository-code: "https://github.com/UdawgOrg/com-udawg-tpl-nextjs"
-url: "https://github.com/UdawgOrg/com-udawg-tpl-nextjs#readme"
+repository-code: "https://github.com/UdawgOrg/com-udawg-www"
+url: "https://github.com/UdawgOrg/com-udawg-www#readme"
 keywords:
-  - typescript
-  - library
-  - blueprint
-  - github-template
+  - udawg
+  - tron
+  - proof-of-reserve
+  - nextjs
+  - website
