@@ -69,5 +69,5 @@ SPDX-License-Identifier: Apache-2.0
 - UDAWG v2 is pending (D17). The home page keeps a slot that names no address until launch.
 - Content (nav, links, roadmap, team, sitemap paths) lives in `src/lib/content.ts`. Old paths (`/blackpaper/`, `/roadmap/`, `/how_to_buy/`) keep their names, and `/dapp/`, `/dex/`, `/chat/` forward to `dapp.udawg.com`.
 - The analytics script loads only with `NEXT_PUBLIC_ANALYTICS=1`; `release.yml` builds the image with `docker:assets:build -- --analytics`.
-- `npm run next:dev` runs the dev server, `npm run next:build` writes `out/`, and `npm run next:serve` previews `out/`. `npm run check` ends with `next:build`.
+- `npm run nextjs:dev` runs the dev server, `npm run nextjs:build` writes `out/`, and `npm run nextjs:start` previews `out/` the way NGINX serves it. `npm run check` ends with `nextjs:build`. The `create-next-app` names `dev`, `build`, `start` and `lint` call those scripts.
 - A release ends with `npm run git:tag:version -- --push`, `npm run gh:run:watch -- release.yml v<x.y.z>`, then `npm run gf:release:backmerge`.
