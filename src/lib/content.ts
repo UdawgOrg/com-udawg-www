@@ -30,6 +30,7 @@ export const NAV_LINKS: readonly NavLink[] = [
   { label: "Blackpaper", href: "/blackpaper/" },
   { label: "Roadmap", href: "/roadmap/" },
   { label: "How To Buy", href: "/how_to_buy/" },
+  { label: "Team", href: "/team/" },
   { label: "dApp", href: DAPP_URL },
 ];
 
@@ -178,4 +179,10 @@ export const TEAM: readonly TeamMember[] = [
 ];
 
 /** Pages listed in `sitemap.xml`. */
-export const SITEMAP_PATHS: readonly string[] = ["/", "/blackpaper/", "/roadmap/", "/how_to_buy/"];
+export const SITEMAP_PATHS: readonly string[] = [
+  "/",
+  "/blackpaper/",
+  "/roadmap/",
+  "/how_to_buy/",
+  "/team/",
+];
