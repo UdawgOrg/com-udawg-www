@@ -78,6 +78,7 @@
     "npm:resolve-publish-dist-tag": "node .devenv/tools/npm/resolvePublishDistTag.mjs",
     "setup": "node .devenv/setup.mjs",
     "git:setup": "node .devenv/tools/git/setup.mjs",
+    "git:commit": "node .devenv/tools/git/commit.mjs",
     "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
