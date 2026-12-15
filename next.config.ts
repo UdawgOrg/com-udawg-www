@@ -5,6 +5,10 @@
  * assets image copies into the read-only NGINX volume. No server,
  * no API routes, no image optimizer.
  *
+ * `loadEnv()` runs first, so `.envs/` values (NEXT_PUBLIC_*) are
+ * in `process.env` before Next.js inlines them into the bundle.
+ * Values already set (shell, Docker build args) win.
+ *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
  * Author: Astitv Singh <https://github.com/astitvsingh>
@@ -12,6 +16,9 @@
  * ============================================================== */
 
 import type { NextConfig } from "next";
+import { loadEnv } from "./.devenv/lib/load-env.mjs";
+
+loadEnv();
 
 const config: NextConfig = {
   output: "export",
