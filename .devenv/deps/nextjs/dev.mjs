@@ -3,9 +3,10 @@
 /** ==============================================================
  * 🧪 Next.js dev
  * ---------------------------------------------------------------
- * Starts the Next.js dev server with hot reload on
- * http://localhost:3000. Extra flags (for example `--port 3001`)
- * go after `--`.
+ * Starts the Next.js dev server with hot reload. Loads `.envs/`
+ * first (`loadEnv`), and passes `--port $PORT` when `PORT` is set
+ * (3000 in `.envs/.env.development.local`) and no `--port` was
+ * forwarded. Extra flags (for example `--port 3001`) go after `--`.
  *
  * HOW TO RUN:
  *   npm run nextjs:dev
@@ -24,10 +25,20 @@
  * @module nextjs-dev
  */
 
+import { loadEnv } from "../../lib/load-env.mjs";
 import { forwardedArgs, runTool } from "../../lib/tool-lib.mjs";
+
+loadEnv();
+
+const args = forwardedArgs();
+const port = process.env.PORT?.trim();
+const hasPort = args.some((arg) => arg === "--port" || arg === "-p" || arg.startsWith("--port="));
+if (port && !hasPort) {
+  args.push("--port", port);
+}
 
 process.exitCode = runTool({
   label: "nextjs:dev",
   bin: "next",
-  args: ["dev"].concat(forwardedArgs()),
+  args: ["dev"].concat(args),
 });

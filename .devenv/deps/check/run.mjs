@@ -4,9 +4,9 @@
  * ✅ Check
  * ---------------------------------------------------------------
  * Local/CI quality gate. Runs scripts in order: `tsc:typecheck`,
- * `prettier:check`, `eslint:lint`, `layout:check`, `vitest:run`,
- * then `nextjs:build`, the static export into out/ that the assets
- * image ships. Stops at the first failure. Does not collect
+ * `prettier:check`, `eslint:lint`, `layout:check`, `env:check`,
+ * `vitest:run`, then `nextjs:build`, the static export into out/
+ * that the assets image ships. Stops at the first failure. Does not collect
  * coverage — use `vitest:coverage` separately when you need it.
  *
  * HOW TO RUN:
@@ -44,6 +44,7 @@ const steps = [
   "prettier:check",
   "eslint:lint",
   "layout:check",
+  "env:check",
   "vitest:run",
   "nextjs:build",
 ];
