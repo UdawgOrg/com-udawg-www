@@ -59,15 +59,15 @@ Every command runs through `npm run` or a `.devenv` script.
 
 ### 🔐 Environment and Local Run
 
-`npm run setup`, then `npm run dev`. Setup runs `env:init`, which creates the real env files in `.envs/` from the committed `.envs/*.sample` files. `next.config.ts` and `nextjs:dev` load them with Node's built-in `process.loadEnvFile`, and a value already set in the shell wins. In development the site calls the local api on `http://localhost:4001` and auth on `http://localhost:4000`, and the dev server listens on `PORT` (3000). Every variable is documented in `.envs/.env.sample`, and `com-udawg-infra/manuals/LOCAL-DEV-GUIDE.md` §3 describes the layout.
+`npm run setup`, then `npm run dev`. Setup runs `env:init`, which creates the real env files in `.envs/` from the committed `.envs/*.sample` files. `next.config.ts` and `nextjs:dev` load them with Node's built-in `process.loadEnvFile`, and a value already set in the shell wins. In development the site calls the local api on `http://localhost:4001` and auth on `http://localhost:4000`, and the dev server listens on `PORT` (3001, the www port in D23). Every variable is documented in `.envs/.env.sample`, and `com-udawg-infra/manuals/LOCAL-DEV-GUIDE.md` §3 describes the layout.
 
 Every `NEXT_PUBLIC_*` value is public by design: Next.js inlines it into the browser bundle at build time, so none of them may ever hold a secret.
 
 | Script                                     | What it does                                                                                                      |
 | :----------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
-| `npm run nextjs:dev`                       | Dev server with hot reload on `PORT` from `.envs/` (3000), or `-- --port 3001` to move it.                        |
+| `npm run nextjs:dev`                       | Dev server with hot reload on `PORT` from `.envs/` (3001), or `-- --port 3005` to move it.                        |
 | `npm run nextjs:build`                     | Static export into `out/`. Fails if `out/index.html` is missing.                                                  |
-| `npm run nextjs:start`                     | Serves `out/` on `http://localhost:3000` the way NGINX does, prefetch files included.                             |
+| `npm run nextjs:start`                     | Serves `out/` on `http://localhost:3001` the way NGINX does, prefetch files included.                             |
 | `npm run nextjs:typegen`                   | Writes the route, page and layout types into `.next/types` without a full build.                                  |
 | `npm run nextjs:info`                      | Prints the system and Next.js versions a Next.js bug report asks for.                                             |
 | `npm run dev` / `build` / `start` / `lint` | The `create-next-app` names for `nextjs:dev`, `nextjs:build`, `nextjs:start`, `eslint:lint`.                      |
