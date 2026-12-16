@@ -5,12 +5,12 @@
  * ---------------------------------------------------------------
  * Starts the Next.js dev server with hot reload. Loads `.envs/`
  * first (`loadEnv`), and passes `--port $PORT` when `PORT` is set
- * (3000 in `.envs/.env.development.local`) and no `--port` was
- * forwarded. Extra flags (for example `--port 3001`) go after `--`.
+ * (3001 in `.envs/.env.development.local`) and no `--port` was
+ * forwarded. Extra flags (for example `--port 3005`) go after `--`.
  *
  * HOW TO RUN:
  *   npm run nextjs:dev
- *   npm run nextjs:dev -- --port 3001
+ *   npm run nextjs:dev -- --port 3005
  *   node .devenv/deps/nextjs/dev.mjs
  *
  * ---------------------------------------------------------------

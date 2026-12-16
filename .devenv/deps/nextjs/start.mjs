@@ -4,14 +4,14 @@
  * 🌐 Next.js start
  * ---------------------------------------------------------------
  * `next start` cannot serve `output: "export"`, so this serves the
- * built `out/` folder on http://localhost:3000 with a
+ * built `out/` folder on http://localhost:3001 (the www port, D23) with a
  * small static file server, the same files NGINX serves in
  * production (`trailingSlash: true` maps /path/ to
  * /path/index.html). Run `npm run nextjs:build` first.
  *
  * HOW TO RUN:
  *   npm run nextjs:start
- *   npm run nextjs:start -- --port 3001
+ *   npm run nextjs:start -- --port 3005
  *   node .devenv/deps/nextjs/start.mjs
  *
  * ---------------------------------------------------------------
@@ -33,7 +33,7 @@ import { boxBanner, forwardedArgs, logError, logOk, repoRoot } from "../../lib/t
 
 const args = forwardedArgs();
 const at = args.indexOf("--port");
-const port = at === -1 ? 3000 : Number.parseInt(args[at + 1] ?? "", 10);
+const port = at === -1 ? 3001 : Number.parseInt(args[at + 1] ?? "", 10);
 const root = path.join(repoRoot, "out");
 const types = {
   ".css": "text/css",
