@@ -5,7 +5,8 @@
  * (`/wallet/triggerconstantcontract`), with no wallet and no key.
  * Results are uint256 hex, parsed straight to bigint (D14). Calls
  * run one at a time and retry, because the public TronGrid endpoint
- * rate-limits bursts. Once com-udawg-api serves the reserve, the
+ * rate-limits bursts. The node and the contract come from
+ * `NEXT_PUBLIC_TRON_NETWORK` (D25), so the dev site reads Shasta. Once com-udawg-api serves the reserve, the
  * widget switches to it and this stays as the fallback.
  *
  * HOW TO RUN:
@@ -19,10 +20,10 @@
  * ============================================================== */
 
 import type { ReserveSnapshot } from "../types/reserve-snapshot";
-import { UDAWG_V1 } from "./token";
+import { TRON_NETWORK } from "./tron-network";
 
-/** The full node the browser reads from. */
-export const TRONGRID_URL = process.env.NEXT_PUBLIC_TRONGRID_URL ?? "https://api.trongrid.io";
+/** The full node the browser reads from (NEXT_PUBLIC_TRON_NETWORK, D25). */
+export const TRONGRID_URL = TRON_NETWORK.fullHost;
 
 /** Attempts per view call before the read fails. */
 const ATTEMPTS = 4;
@@ -69,8 +70,8 @@ export async function readUint(
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          owner_address: UDAWG_V1.address,
-          contract_address: UDAWG_V1.address,
+          owner_address: TRON_NETWORK.udawgV1Address,
+          contract_address: TRON_NETWORK.udawgV1Address,
           function_selector: selector,
           visible: true,
         }),

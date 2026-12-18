@@ -36,3 +36,6 @@ jobs:
       - uses: ./.github/actions/setup
       # ✅ check: full CI gate via package.scripts → .devenv
       - run: npm run check
+        # ⛓️ NEXT_PUBLIC_TRON_NETWORK: the build refuses to guess a network (D25)
+        env:
+          NEXT_PUBLIC_TRON_NETWORK: mainnet
