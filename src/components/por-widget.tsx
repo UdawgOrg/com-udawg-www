@@ -19,6 +19,7 @@ import { formatSun, formatUdawgBase } from "@/lib/amount";
 import { formatFee, trxPerTrillionUdawg, udawgPerTrx } from "@/lib/por";
 import { UDAWG_V1 } from "@/lib/token";
 import { readReserveSnapshot } from "@/lib/tron-read";
+import { TRON_NETWORK } from "@/lib/tron-network";
 import type { ReserveSnapshot } from "@/types/reserve-snapshot";
 
 /** How often the widget reads the contract again. */
@@ -101,9 +102,21 @@ export function PorWidget() {
       )}
       <p className="muted small">
         {snapshot ? `Read at ${snapshot.readAt.toLocaleTimeString()}. ` : ""}
-        <a href={UDAWG_V1.tronscan} target="_blank" rel="noopener noreferrer">
-          Don&apos;t trust, verify on Tronscan
-        </a>
+        {TRON_NETWORK.name === "mainnet" ? (
+          <a href={UDAWG_V1.tronscan} target="_blank" rel="noopener noreferrer">
+            Don&apos;t trust, verify on Tronscan
+          </a>
+        ) : TRON_NETWORK.explorer ? (
+          <a
+            href={`${TRON_NETWORK.explorer}/#/contract/${TRON_NETWORK.udawgV1Address}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Test copy on {TRON_NETWORK.name}: verify on Tronscan
+          </a>
+        ) : (
+          <>Local TRE node {TRON_NETWORK.fullHost}</>
+        )}
         .
       </p>
     </section>

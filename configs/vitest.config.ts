@@ -21,6 +21,8 @@ export default defineConfig({
   root,
   test: {
     pool: "vmForks",
+    // ⛓️ The tests read mainnet; a build without NEXT_PUBLIC_TRON_NETWORK fails (D25).
+    env: { NEXT_PUBLIC_TRON_NETWORK: "mainnet" },
     include: [
       "tests/unit/**/*.test.ts",
       "tests/integration/**/*.test.ts",

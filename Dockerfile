@@ -20,6 +20,12 @@ COPY . .
 #    admin leaves it empty, so the tracker tag is never built in (D19).
 ARG NEXT_PUBLIC_ANALYTICS=""
 ENV NEXT_PUBLIC_ANALYTICS=$NEXT_PUBLIC_ANALYTICS
+# ⛓️ NEXT_PUBLIC_TRON_NETWORK: mainnet for udawg.com, shasta for the dev
+#    site, local for a laptop (D25). The build fails on any other value.
+ARG NEXT_PUBLIC_TRON_NETWORK="mainnet"
+ENV NEXT_PUBLIC_TRON_NETWORK=$NEXT_PUBLIC_TRON_NETWORK
+ARG NEXT_PUBLIC_TRONGRID_URL=""
+ENV NEXT_PUBLIC_TRONGRID_URL=$NEXT_PUBLIC_TRONGRID_URL
 RUN npm run build
 
 FROM scratch AS assets

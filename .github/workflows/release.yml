@@ -33,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     # 🏷️ IMAGE: ghcr.io wants a lowercase owner
     env:
+      # ⛓️ NEXT_PUBLIC_TRON_NETWORK: a tagged release from main is production, so mainnet (D25)
+      NEXT_PUBLIC_TRON_NETWORK: mainnet
       IMAGE: ghcr.io/udawgorg/${{ github.event.repository.name }}:${{ github.ref_name }}
     steps:
       # ⬇️ checkout: clone at the pushed tag
