@@ -33,3 +33,9 @@ export const UDAWG_V1 = {
 
 /** Where people trade and manage UDAWG with their own wallet. */
 export const DAPP_URL = "https://dapp.udawg.com/";
+
+/** Contracts README section tracking external audit status. */
+export const AUDIT_STATUS_URL = "https://github.com/UdawgOrg/com-udawg-contracts#audit-status";
+
+/** Plain disclosure shown until an external UDAWG v2 audit report is published. */
+export const UDAWG_V2_AUDIT_NOTICE = "UDAWG v2 is not externally audited yet.";
