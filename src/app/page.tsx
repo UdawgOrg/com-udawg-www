@@ -18,7 +18,7 @@ import { SmartLink } from "@/components/smart-link";
 import { TeamList } from "@/components/team-list";
 import { COMMUNITY, ROADMAP, WALLET } from "@/lib/content";
 import { IMAGES } from "@/lib/images";
-import { DAPP_URL, UDAWG_V1 } from "@/lib/token";
+import { AUDIT_STATUS_URL, DAPP_URL, UDAWG_V1, UDAWG_V2_AUDIT_NOTICE } from "@/lib/token";
 
 export default function Page() {
   return (
@@ -71,6 +71,9 @@ export default function Page() {
             In design and not launched. There is no UDAWG v2 contract yet, so any token that calls
             itself UDAWG v2 is not ours. Its address will appear here, with verified source on
             Tronscan, only after launch.
+          </p>
+          <p>
+            {UDAWG_V2_AUDIT_NOTICE} See <SmartLink href={AUDIT_STATUS_URL}>Audit status</SmartLink>.
           </p>
         </article>
       </section>
