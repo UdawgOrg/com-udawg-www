@@ -151,7 +151,7 @@ export const ROADMAP: readonly RoadmapItem[] = [
   {
     title: "UDAWG v2",
     detail:
-      "In design. No v2 contract exists yet; this site will name its address only after launch.",
+      "Planned for later and deferred for launch. No v2 contract exists; this site will name its address only after launch.",
     status: "next",
   },
 ];

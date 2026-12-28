@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------
  * The immutable identity of UDAWG v1 on TRON mainnet and the
  * public links that verify it (manuals/TOKEN-AND-CONTRACTS.md §1.1).
- * UDAWG v2 is pending (D17): this file names no v2 address.
+ * UDAWG v2 is deferred (D17): this file names no v2 address.
  *
  * HOW TO RUN:
  *   import { UDAWG_V1 } from "@/lib/token";
@@ -37,5 +37,8 @@ export const DAPP_URL = "https://dapp.udawg.com/";
 /** Contracts README section tracking external audit status. */
 export const AUDIT_STATUS_URL = "https://github.com/UdawgOrg/com-udawg-contracts#audit-status";
 
-/** Plain disclosure shown until an external UDAWG v2 audit report is published. */
+/**
+ * Plain disclosure kept for when UDAWG v2 is deployed. No page renders it while
+ * UDAWG v2 is deferred (D17).
+ */
 export const UDAWG_V2_AUDIT_NOTICE = "UDAWG v2 is not externally audited yet.";
