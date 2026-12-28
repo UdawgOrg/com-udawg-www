@@ -1,8 +1,10 @@
 /** ==============================================================
  * 🧪 Audit disclosure tests
  * ---------------------------------------------------------------
- * Pins the UDAWG v2 "not externally audited yet" disclosure on the
- * home page and verifies no page or content file claims an audit.
+ * Pins the UDAWG v2 "not externally audited yet" constants, ensures
+ * the home page omits the v2 audit notice while v2 is deferred (D17),
+ * keeps the impersonation warning, and verifies no source file claims
+ * an audit.
  *
  * HOW TO RUN:
  *   npm run vitest:run
@@ -39,11 +41,14 @@ describe("UDAWG v2 audit disclosure", () => {
     expect(AUDIT_STATUS_URL).toBe("https://github.com/UdawgOrg/com-udawg-contracts#audit-status");
   });
 
-  it("renders the disclosure and link in the UDAWG v2 card on the home page", () => {
+  it("omits the v2 audit notice and keeps the impersonation warning on the home page", () => {
     const home = fs.readFileSync(path.join(SRC_ROOT, "app", "page.tsx"), "utf8");
-    expect(home).toContain("UDAWG_V2_AUDIT_NOTICE");
-    expect(home).toContain("AUDIT_STATUS_URL");
-    expect(home).toContain("Audit status");
+    expect(home).not.toContain("UDAWG_V2_AUDIT_NOTICE");
+    expect(home).not.toContain("AUDIT_STATUS_URL");
+    expect(home).not.toContain("Audit status");
+    expect(home).toContain("Planned for later and not deployed yet.");
+    expect(home).toContain("any token that");
+    expect(home).toContain("is not ours");
   });
 
   it("does not claim any contract is audited anywhere in src/", () => {
